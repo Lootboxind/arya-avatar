@@ -1,0 +1,18 @@
+# Secrets (never deploy these)
+.env
+.env.*
+
+# Version control
+.git
+.github
+
+# Dev tooling
+.agents
+.gemini
+
+# Logs
+*.log
+
+# Local development only
+test-endpoints.mjs
+.editorconfig
