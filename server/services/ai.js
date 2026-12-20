@@ -33,7 +33,7 @@ export function normalizeGroqModel(rawModel) {
  */
 export async function askGroqAI({ prompt, systemPrompt, history = [], model = config.defaultAIModel, temperature = 0.7, maxTokens = 450 }) {
   if (!config.isGroqConfigured()) {
-    throw new Error('GROQ_API_KEY is not configured in .env');
+    throw new Error('GROQ_API_KEY belum di-set (Vercel: Environment Variables → Production, lalu Redeploy; lokal: .env).');
   }
 
   const selectedModel = normalizeGroqModel(model);

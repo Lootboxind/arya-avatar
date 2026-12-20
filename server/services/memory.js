@@ -19,7 +19,13 @@ const DEFAULT_PERSONA = {
 };
 
 function ensureDataDir() {
-  if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
+  try {
+    if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
+    return true;
+  } catch {
+    // File system read-only (contoh: Vercel serverless) — memory jalan in-memory aja.
+    return false;
+  }
 }
 
 function readJson(file, fallback) {
@@ -33,8 +39,12 @@ function readJson(file, fallback) {
 }
 
 function writeJson(file, obj) {
-  ensureDataDir();
-  fs.writeFileSync(file, JSON.stringify(obj, null, 2), 'utf8');
+  try {
+    ensureDataDir();
+    fs.writeFileSync(file, JSON.stringify(obj, null, 2), 'utf8');
+  } catch {
+    // Gagal tulis (read-only FS) → jangan sampai bikin request 500.
+  }
 }
 
 // ---- Memory -----------------------------------------------------------------

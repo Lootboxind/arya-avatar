@@ -7,7 +7,11 @@ export const openaiRouter = express.Router();
 // OpenAI-compatible Chat Proxy → Groq
 openaiRouter.post('/v1/chat/completions', async (req, res) => {
   if (!config.isGroqConfigured()) {
-    return res.status(500).json({ error: { message: 'GROQ_API_KEY not configured in .env' } });
+    return res.status(500).json({
+      error: {
+        message: 'GROQ_API_KEY belum di-set. Di Vercel: Settings → Environment Variables → tambah GROQ_API_KEY (scope Production) lalu Redeploy. Di lokal: isi file .env.'
+      }
+    });
   }
 
   try {
